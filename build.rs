@@ -71,6 +71,9 @@ fn build_lib() -> Option<String> {
             .args(["-print-sysroot"])
             .output()
             .unwrap_or_else(|e| panic!("failed to execute process: {cc} -print-sysroot: {e}"));
+        if !output.status.success() {
+            panic!("`{cc} -print-sysroot` failed with {}", output.status);
+        }
 
         let sysroot = core::str::from_utf8(&output.stdout).unwrap();
         let sysroot = sysroot.trim_end();
