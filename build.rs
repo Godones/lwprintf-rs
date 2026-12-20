@@ -70,7 +70,7 @@ fn build_lib() -> Option<String> {
         let output = Command::new(cc)
             .args(["-print-sysroot"])
             .output()
-            .expect("failed to execute process: gcc -print-sysroot");
+            .unwrap_or_else(|e| panic!("failed to execute process: {cc} -print-sysroot: {e}"));
 
         let sysroot = core::str::from_utf8(&output.stdout).unwrap();
         let sysroot = sysroot.trim_end();
